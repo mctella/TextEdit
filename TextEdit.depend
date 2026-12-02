@@ -447,7 +447,7 @@
 	"begin_code.h"
 	"close_code.h"
 
-1793921746 source:c:\users\diego\documents\t1tangames\textedit\src\texteditorscene.cpp
+1794874180 source:c:\users\diego\documents\t1tangames\textedit\src\texteditorscene.cpp
 	"TextEditorScene.h"
 
 1793721474 c:\users\diego\documents\t1tangames\textedit\include\texteditorscene.h
@@ -461,7 +461,7 @@
 	<sstream>
 	"dialog.h"
 
-1793217233 c:\users\diego\documents\t1tangames\t1tanengine\include\game.h
+1795362832 c:\users\diego\documents\t1tangames\t1tanengine\include\game.h
 	"GameContext.h"
 	"Geometry.h"
 	"Countdown.h"
@@ -471,24 +471,29 @@
 	"ResourceManager.h"
 	"SceneManager.h"
 	"Font.h"
+	"TileMap.h"
+	"Entity.h"
 	<algorithm>
 	<vector>
 	<random>
 	<array>
 
-1793205432 c:\users\diego\documents\t1tangames\t1tanengine\include\gamecontext.h
+1793205434 c:\users\diego\documents\t1tangames\t1tanengine\include\gamecontext.h
 
-1793229505 c:\users\diego\documents\t1tangames\t1tanengine\include\geometry.h
+1795279532 c:\users\diego\documents\t1tangames\t1tanengine\include\geometry.h
 	"SDL2/SDL.h"
 	<cmath>
 
-1790888542 c:\users\diego\documents\t1tangames\t1tanengine\include\countdown.h
+1790888544 c:\users\diego\documents\t1tangames\t1tanengine\include\countdown.h
 
-1793720113 c:\users\diego\documents\t1tangames\t1tanengine\include\input.h
+1796239474 c:\users\diego\documents\t1tangames\t1tanengine\include\input.h
 	<SDL2/SDL.h>
 	<string>
+	<algorithm>
+	<cmath>
+	<cstring>
 
-1793819048 c:\users\diego\documents\t1tangames\t1tanengine\include\audiosystem.h
+1793819050 c:\users\diego\documents\t1tangames\t1tanengine\include\audiosystem.h
 	"SDL2/SDL.h"
 	"InitError.h"
 	<cstdint>
@@ -498,40 +503,41 @@
 	<queue>
 	<algorithm>
 
-1790341621 c:\users\diego\documents\t1tangames\t1tanengine\include\initerror.h
+1790341622 c:\users\diego\documents\t1tangames\t1tanengine\include\initerror.h
 	<string>
 	<exception>
 	"SDL2/SDL.h"
 
-1793838919 c:\users\diego\documents\t1tangames\t1tanengine\include\renderer.h
+1795183536 c:\users\diego\documents\t1tangames\t1tanengine\include\renderer.h
 	"Window.h"
 	"Texture.h"
 	"Geometry.h"
 	"SDL2/SDL.h"
 	"InitError.h"
 
-1793098731 c:\users\diego\documents\t1tangames\t1tanengine\include\window.h
+1793098732 c:\users\diego\documents\t1tangames\t1tanengine\include\window.h
 	"SDL2/SDL.h"
 
-1793219833 c:\users\diego\documents\t1tangames\t1tanengine\include\texture.h
+1794508380 c:\users\diego\documents\t1tangames\t1tanengine\include\texture.h
 	"Renderer.h"
 	"SDL2/SDL.h"
 
-1793966728 c:\users\diego\documents\t1tangames\t1tanengine\include\resourcemanager.h
+1794787424 c:\users\diego\documents\t1tangames\t1tanengine\include\resourcemanager.h
 	"AudioSystem.h"
+	"TileMap.h"
 	<ios>
 	<string>
 	<string.h>
 	<fstream>
 
-1793206815 c:\users\diego\documents\t1tangames\t1tanengine\include\scenemanager.h
+1793206816 c:\users\diego\documents\t1tangames\t1tanengine\include\scenemanager.h
 	"Game.h"
 	"Renderer.h"
 	"GameContext.h"
 	<memory>
 	<vector>
 
-1793369009 c:\users\diego\documents\t1tangames\t1tanengine\include\font.h
+1793369010 c:\users\diego\documents\t1tangames\t1tanengine\include\font.h
 	<SDL2/SDL_ttf.h>
 	<string>
 	"Texture.h"
@@ -547,7 +553,7 @@
 	<commdlg.h>
 	<string>
 
-1793206862 c:\users\diego\documents\t1tangames\t1tanengine\include\engine.h
+1793206864 c:\users\diego\documents\t1tangames\t1tanengine\include\engine.h
 	"SDL2/SDL.h"
 	"Game.h"
 	"Window.h"
@@ -559,10 +565,36 @@
 	"SceneManager.h"
 	"SDLContext.h"
 
-1790615480 c:\users\diego\documents\t1tangames\t1tanengine\include\timer.h
+1790615482 c:\users\diego\documents\t1tangames\t1tanengine\include\timer.h
 	<SDL2/SDL.h>
 
-1793217859 c:\users\diego\documents\t1tangames\t1tanengine\include\sdlcontext.h
+1793217860 c:\users\diego\documents\t1tangames\t1tanengine\include\sdlcontext.h
 	<SDL2/SDL.h>
 	"InitError.h"
+
+1795278672 c:\users\diego\documents\t1tangames\t1tanengine\include\tilemap.h
+	<vector>
+	"Renderer.h"
+	"Camera.h"
+	"Tile.h"
+	"ResourceManager.h"
+
+1790314176 c:\users\diego\documents\t1tangames\t1tanengine\include\camera.h
+	"Geometry.h"
+
+1794787308 c:\users\diego\documents\t1tangames\t1tanengine\include\tile.h
+	"Texture.h"
+	"Geometry.h"
+
+1795363728 c:\users\diego\documents\t1tangames\t1tanengine\include\entity.h
+	"Animator.h"
+	"GameContext.h"
+	"Renderer.h"
+
+1795363226 c:\users\diego\documents\t1tangames\t1tanengine\include\animator.h
+	<vector>
+	"Animation.h"
+
+1795363212 c:\users\diego\documents\t1tangames\t1tanengine\include\animation.h
+	"Texture.h"
 

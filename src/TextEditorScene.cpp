@@ -176,7 +176,7 @@ void TextEditorScene::saveFile(const std::string& filename){
         int lineIdx = 0;
 
         auto safeLine = [&]() -> std::string{
-            if(lineIdx < lines.size()) return lines[lineIdx++];
+            if(lineIdx < static_cast<int>(lines.size())) return lines[lineIdx++];
             return "0";
         };
 
@@ -259,23 +259,66 @@ void TextEditorScene::saveFile(const std::string& filename){
         int lineIdx = 0;
 
         auto safeLine = [&]() -> std::string{
-            if(lineIdx < lines.size()) return lines[lineIdx++];
-            return "0";
+            while(lineIdx < static_cast<int>(lines.size())){
+                std::string s = lines[lineIdx++];
+                for(char& c : s){
+                    if(c == ',' || c == ';') c = ' ';
+                }
+                if(s.find_first_not_of(" \t\r\n") != std::string::npos) return s;
+            }
+            return "";
         };
 
         int tempPix = 0;
         std::stringstream(safeLine()) >> tempPix;
+        tempPix = std::clamp(tempPix, 0, 255);
         uint8_t numPix = static_cast<uint8_t>(tempPix);
         outFile.write(reinterpret_cast<const char*>(&numPix), sizeof(uint8_t));
-        for(uint8_t i = 0; i < numPix*2; i++){
+
+        for(int i = 0; i < numPix*2; i++){
             std::stringstream rowParser(safeLine());
-            for(uint8_t j = 0; j < numPix; j++){
+            for(int j = 0; j < numPix; j++){
                 int tmp;
-                rowParser >> tmp;
+                if(!(rowParser >> tmp)){
+                    tmp = (i >= numPix) ? 128 : 0;
+                }
+                uint8_t val = static_cast<uint8_t>(std::clamp(tmp, 0, 255));
+                outFile.write(reinterpret_cast<const char*>(&val), sizeof(uint8_t));
+            }
+        }
+        outFile.close();
+    }else if(ext == ".ttm"){
+        std::ofstream outFile(filename, std::ios::binary);
+        if(!outFile.is_open()) return;
+
+        const char* str = "T1TM";
+        outFile.write(str, 4);
+
+        int lineIdx = 0;
+
+        auto safeLine = [&]() -> std::string{
+            if(lineIdx < static_cast<int>(lines.size())) return lines[lineIdx++];
+            return "";
+        };
+
+        int tempRows = 0;
+        std::stringstream(safeLine()) >> tempRows;
+        uint8_t numRows = static_cast<uint8_t>(tempRows);
+        outFile.write(reinterpret_cast<const char*>(&numRows), sizeof(uint8_t));
+        for(uint8_t i = 0; i < numRows; i++){
+            std::stringstream rowParser(safeLine());
+            int tempCols = 0;
+            rowParser >> tempCols;
+            uint8_t numCols = static_cast<uint8_t>(tempCols);
+            outFile.write(reinterpret_cast<const char*>(&numCols), sizeof(uint8_t));
+            for(uint8_t i = 0; i < numCols; i++){
+                int tmp;
+                if(!(rowParser >> tmp)) tmp = 0;
                 uint8_t val = static_cast<uint8_t>(tmp);
                 outFile.write(reinterpret_cast<const char*>(&val), sizeof(uint8_t));
             }
         }
+
         outFile.close();
     }
 }
@@ -347,7 +390,7 @@ void TextEditorScene::openFile(const std::string& filename){
                     if(inFile) lines.push_back("    " + ss.str());
                     // for each note
                     ss.str(""); ss.clear();
-                    for(uint8_t k = 0; k < numNotes; k++){
+                    for(uint32_t k = 0; k < numNotes; k++){
                         float freq = 0.0f;
                         float duration = 0.0f;
                         inFile.read(reinterpret_cast<char*>(&freq), sizeof(float));
@@ -397,8 +440,38 @@ void TextEditorScene::openFile(const std::string& filename){
                 lines.push_back(ss.str());
                 ss.str(""); ss.clear();
                 if(numPix > 0){
-                    for(uint8_t i = 0; i < numPix*2; i++){
-                        for(uint8_t j = 0; j < numPix; j++){
+                    for(int i = 0; i < numPix*2; i++){
+                        for(int j = 0; j < numPix; j++){
+                            uint8_t val = 0;
+                            inFile.read(reinterpret_cast<char*>(&val), sizeof(uint8_t));
+                            if (!inFile) break;
+                            ss << static_cast<int>(val) << " ";
+                        }
+                        lines.push_back(ss.str());
+                        ss.str(""); ss.clear();
+                    }
+                }
+            }
+        }
+        inFile.close();
+    }else if(ext == ".ttm"){
+        std::ifstream inFile(filename, std::ios::binary);
+        if(inFile.is_open()){
+            char sign[4];
+            inFile.read(sign, 4);
+            if(!strncmp(sign, "T1TM", 4)){
+                std::ostringstream ss;
+                uint8_t numRows = 0;
+                inFile.read(reinterpret_cast<char*>(&numRows), sizeof(uint8_t));
+                ss << static_cast<int>(numRows);
+                lines.push_back(ss.str());
+                ss.str(""); ss.clear();
+                if(numRows > 0){
+                    for(uint8_t i = 0; i < numRows; i++){
+                        uint8_t numCols = 0;
+                        inFile.read(reinterpret_cast<char *>(&numCols), sizeof(uint8_t));
+                        ss << static_cast<int>(numCols) << " ";
+                        for(uint8_t j = 0; j < numCols; j++){
                             uint8_t val;
                             inFile.read(reinterpret_cast<char*>(&val), sizeof(uint8_t));
                             ss << static_cast<int>(val) << " ";
