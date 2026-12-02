@@ -1,6 +1,6 @@
 # TextEdit
 
-A C++ asset authoring tool built to crate and edit custom image, song and tilemap formats used across `T1tanEngine` games (Pong, Tetris, Pac-Mac W.I.P.)
+A C++ asset authoring tool built to create and edit custom image, song and tilemap formats used across `T1tanEngine` games (Pong, Tetris, Pac-Mac W.I.P.)
 
 ![Image File](https://github.com/user-attachments/assets/9dc464b4-502c-45de-aff7-d20e001e9b3c)
 ![Song File](https://github.com/user-attachments/assets/848f2cc8-4b97-41ec-8a4c-4bf225dd3b17)
